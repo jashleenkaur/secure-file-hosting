@@ -1,29 +1,41 @@
 <!DOCTYPE html>
 <html>
 <head>
-  <title>Public Files</title>
-  <link rel="stylesheet" href="style.css">
+    <title>Public Files</title>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
 <div class="container">
-  <h2>Public Files</h2>
-  <button onclick="loadPublic()">Refresh</button>
+    <h2>Public Files</h2>
+    <button onclick="loadPublicFiles()">Refresh</button>
 
-  <div class="file-list" id="fileList"></div>
+    <!-- Navigation Links -->
+    <p><a href="upload.html">Upload a File</a></p>
+    <p><a href="my-files.html">View My Files</a></p>
+
+    <div class="file-list" id="publicFilesList"></div>
 </div>
 
 <script>
-async function loadPublic() {
-  const res = await fetch("http://localhost:5000/api/public-files");
-  const data = await res.json();
+async function loadPublicFiles() {
+    const res = await fetch("http://localhost:5000/api/public-files");
+    const data = await res.json();
 
-  document.getElementById("fileList").innerHTML = data.files
-    .map(f => `<p><a href="http://localhost:5000/api/files/${f._id}/download">${f.originalName}</a></p>`)
-    .join("");
+    const list = document.getElementById("publicFilesList");
+    list.innerHTML = "";
+
+    data.forEach(file => {
+        const item = document.createElement("li");
+        item.innerHTML = `
+            ${file.originalName}
+            - <a href="http://localhost:5000/api/files/${file._id}/download">Download</a>
+        `;
+        list.appendChild(item);
+    });
 }
 
-loadPublic();
+window.onload = loadPublicFiles;
 </script>
 
 </body>
