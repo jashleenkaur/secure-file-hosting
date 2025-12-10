@@ -68,3 +68,15 @@ exports.deleteFile = (req, res) => {
     res.json({ message: "File deleted successfully" });
   });
 };
+// TEMPORARY placeholder controllers — prevents server crash
+exports.listMyFiles = (req, res) => {
+  res.json({ message: "listMyFiles() not implemented yet" });
+};
+
+exports.listPublicFiles = (req, res) => {
+  res.json({ message: "listPublicFiles() not implemented yet" });
+};
+
+exports.downloadFile = (req, res) => {
+  res.json({ message: "downloadFile() not implemented yet" });
+};
