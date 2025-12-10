@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>My Files</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+  <h2>My Uploaded Files</h2>
+  <button onclick="loadFiles()">Refresh</button>
+
+  <div class="file-list" id="fileList"></div>
+</div>
+
+<script>
+async function loadFiles() {
+  const token = localStorage.getItem("token");
+
+  const res = await fetch("http://localhost:5000/api/my-files", {
+    headers: { Authorization: `Bearer ${token}` }
+  });
+
+  const data = await res.json();
+
+  document.getElementById("fileList").innerHTML = data.files
+    .map(f => `<p>${f.originalName} — (${f.privacy})</p>`)
+    .join("");
+}
+
+loadFiles();
+</script>
+
+</body>
+</html>
