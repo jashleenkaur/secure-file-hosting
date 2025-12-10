@@ -1,18 +1,18 @@
 // backend/server.js
-const express = require('express');
-const cors = require('cors');
-const path = require('path');
-const dotenv = require('dotenv');
+const express = require("express");
+const cors = require("cors");
+const path = require("path");
+const dotenv = require("dotenv");
 
 // load env variables
 dotenv.config();
 
 // DB connection
-const connectDB = require('./src/config/db');
+const connectDB = require("./src/config/db");
 
 // routes
-const authRoutes = require('./src/routes/authRoutes');
-const fileRoutes = require('./src/routes/fileRoutes');
+const authRoutes = require("./src/routes/authRoutes");
+const fileRoutes = require("./src/routes/fileRoutes");
 
 const app = express();
 
@@ -20,20 +20,20 @@ const app = express();
 app.use(cors());
 app.use(express.json());
 
-// serve uploaded files statically (optional but useful)
-app.use('/uploads', express.static(path.join(__dirname, 'uploads')));
+// serve uploaded files statically
+app.use("/uploads", express.static(path.join(__dirname, "uploads")));
 
 // health check
-app.get('/api/health', (req, res) => {
-  res.json({ status: 'ok' });
+app.get("/api/health", (req, res) => {
+  res.json({ status: "ok" });
 });
 
 // connect to database
 connectDB();
 
 // use routes
-app.use('/api', authRoutes);
-app.use('/api', fileRoutes);
+app.use("/api/auth", authRoutes);   // <-- REGISTER & LOGIN ENDPOINTS
+app.use("/api/files", fileRoutes);  // <-- FILE UPLOAD/DELETE/LIST ENDPOINTS
 
 // start server
 const PORT = process.env.PORT || 5000;
