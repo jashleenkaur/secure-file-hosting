@@ -35,3 +35,8 @@ connectDB();
 // Use the same prefix for all API routes
 app.use("/api", authRoutes);  
 app.use("/api", fileRoutes);
+const PORT = process.env.PORT || 5000;
+
+app.listen(PORT, () => {
+  console.log(`Server running on port ${PORT}`);
+});
