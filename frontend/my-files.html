@@ -1,34 +1,52 @@
 <!DOCTYPE html>
 <html>
 <head>
-  <title>My Files</title>
-  <link rel="stylesheet" href="style.css">
+    <title>My Files</title>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
 <div class="container">
-  <h2>My Uploaded Files</h2>
-  <button onclick="loadFiles()">Refresh</button>
+    <h2>My Uploaded Files</h2>
+    <button onclick="loadMyFiles()">Refresh</button>
 
-  <div class="file-list" id="fileList"></div>
+    <!-- Navigation Links -->
+    <p><a href="upload.html">Upload Another File</a></p>
+    <p><a href="downloads.html">View Public Files</a></p>
+
+    <!-- List container -->
+    <div class="file-list" id="myFilesList"></div>
 </div>
 
 <script>
-async function loadFiles() {
-  const token = localStorage.getItem("token");
+async function loadMyFiles() {
+    const token = localStorage.getItem("token");
+    if (!token) {
+        alert("Please login first!");
+        window.location.href = "login.html";
+        return;
+    }
 
-  const res = await fetch("http://localhost:5000/api/my-files", {
-    headers: { Authorization: `Bearer ${token}` }
-  });
+    const res = await fetch("http://localhost:5000/api/my-files", {
+        headers: { "Authorization": "Bearer " + token }
+    });
 
-  const data = await res.json();
+    const data = await res.json();
 
-  document.getElementById("fileList").innerHTML = data.files
-    .map(f => `<p>${f.originalName} — (${f.privacy})</p>`)
-    .join("");
+    const list = document.getElementById("myFilesList");
+    list.innerHTML = "";
+
+    data.forEach(file => {
+        const item = document.createElement("li");
+        item.innerHTML = `
+            ${file.originalName} (${file.privacy})
+            - <a href="http://localhost:5000/api/files/${file._id}/download">Download</a>
+        `;
+        list.appendChild(item);
+    });
 }
 
-loadFiles();
+window.onload = loadMyFiles;
 </script>
 
 </body>
