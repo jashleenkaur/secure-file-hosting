@@ -32,11 +32,6 @@ app.get("/api/health", (req, res) => {
 connectDB();
 
 // use routes
-app.use("/api/auth", authRoutes);   // <-- REGISTER & LOGIN ENDPOINTS
-app.use("/api/files", fileRoutes);  // <-- FILE UPLOAD/DELETE/LIST ENDPOINTS
-
-// start server
-const PORT = process.env.PORT || 5000;
-app.listen(PORT, () => {
-  console.log(`Server running on port ${PORT}`);
-});
+// Use the same prefix for all API routes
+app.use("/api", authRoutes);  
+app.use("/api", fileRoutes);
