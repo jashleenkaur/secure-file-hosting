@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Public Files</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+  <h2>Public Files</h2>
+  <button onclick="loadPublic()">Refresh</button>
+
+  <div class="file-list" id="fileList"></div>
+</div>
+
+<script>
+async function loadPublic() {
+  const res = await fetch("http://localhost:5000/api/public-files");
+  const data = await res.json();
+
+  document.getElementById("fileList").innerHTML = data.files
+    .map(f => `<p><a href="http://localhost:5000/api/files/${f._id}/download">${f.originalName}</a></p>`)
+    .join("");
+}
+
+loadPublic();
+</script>
+
+</body>
+</html>
